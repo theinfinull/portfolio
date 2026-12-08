@@ -1,5 +1,5 @@
 {
-  "main": "dist/_worker.js/index.js",
+  "main": "@astrojs/cloudflare/entrypoints/server",
   "name": "portfolio",
   "compatibility_date": "2025-11-17",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

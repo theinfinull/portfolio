@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders'
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { z } from 'astro/zod'
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
@@ -24,9 +25,9 @@ const projects = defineCollection({
       description: z.string(),
       tags: z.array(z.string()),
       image: image().optional(),
-      link: z.string().url().optional(),
-      sourceCodeLink: z.string().url().optional(),
-      siteLink: z.string().url().optional(),
+      link: z.url().optional(),
+      sourceCodeLink: z.url().optional(),
+      siteLink: z.url().optional(),
       relatedBlogsLink: z.string().optional(),
       startDate: z.coerce.date().optional(),
       endDate: z.coerce.date().optional(),
@@ -46,15 +47,17 @@ const experience = defineCollection({
       icon: z.string(),
       location: z.string(),
       companyLogo: image().optional(),
-      companyUrl: z.string().url().optional(),
+      companyUrl: z.url().optional(),
       current: z.boolean().optional(),
       order: z.number().optional(),
-      badges: z.array(
-        z.object({
-          label: z.string(),
-          icon: z.string(),
-        })
-      ).optional(),
+      badges: z
+        .array(
+          z.object({
+            label: z.string(),
+            icon: z.string(),
+          }),
+        )
+        .optional(),
     }),
 })
 
