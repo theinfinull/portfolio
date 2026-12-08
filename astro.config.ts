@@ -5,7 +5,7 @@ import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import icon from 'astro-icon'
 
-import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import expressiveCode, { createInlineSvgUrl } from 'astro-expressive-code'
 import rehypeExternalLinks from 'rehype-external-links'
 import rehypeKatex from 'rehype-katex'
@@ -93,30 +93,48 @@ export default defineConfig({
     enabled: false,
   },
 
+  // Astro v7 defaults to the Rust-based "Sätteri" Markdown processor, which
+  // does not run remark/rehype plugins. Opt back into the unified pipeline so
+  // the existing remark/rehype plugin set keeps working unchanged.
   markdown: {
     syntaxHighlight: false,
-    rehypePlugins: [
-      [
-        rehypeExternalLinks,
-        {
-          target: '_blank',
-          rel: ['nofollow', 'noreferrer', 'noopener'],
-        },
-      ],
-      rehypeHeadingIds,
-      rehypeKatex,
-      [
-        rehypePrettyCode,
-        {
-          theme: {
-            light: 'github-light',
-            dark: 'github-dark',
+    processor: unified({
+      rehypePlugins: [
+        [
+          rehypeExternalLinks,
+          {
+            target: '_blank',
+            rel: ['nofollow', 'noreferrer', 'noopener'],
           },
-        },
+        ],
+        rehypeHeadingIds,
+        rehypeKatex,
+        [
+          rehypePrettyCode,
+          {
+            theme: {
+              light: 'github-light',
+              dark: 'github-dark',
+            },
+          },
+        ],
       ],
-    ],
-    remarkPlugins: [remarkMath, remarkEmoji],
+      remarkPlugins: [remarkMath, remarkEmoji],
+    }),
   },
 
-  adapter: cloudflare(),
+  // @astrojs/cloudflare v13+ defaults to prerendering through the workerd
+  // runtime, which starts a local preview server and calls it over HTTP. With
+  // an http(s)_proxy set, wrangler installs an undici proxy agent whose default
+  // `noProxy` list does not cover the `::` address the server binds to, so every
+  // prerender fetch is cancelled ("fetch failed / Request was cancelled").
+  // Prerendering with the Node runtime (the pre-v13 behaviour) builds reliably
+  // and produces identical output for this fully static site.
+  //
+  // `imageService: 'compile'` restores the pre-v13 image handling: images are
+  // transformed with Sharp at build time and served as static assets. The v14
+  // default ('cloudflare-binding') instead routes every image through the
+  // Cloudflare IMAGES binding, which is unavailable (and fails) in local dev
+  // and is unnecessary for a prebuilt static site.
+  adapter: cloudflare({ prerenderEnvironment: 'node', imageService: 'compile' }),
 })
