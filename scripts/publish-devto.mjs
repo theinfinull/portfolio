@@ -29,14 +29,14 @@
  *   - supports draft and published modes
  */
 
-import dotenv from 'dotenv'
 import fs from 'fs/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import matter from 'gray-matter'
 import createLogger from './logger.mjs'
+import { loadEnv } from './utils/load-env.mjs'
 
-dotenv.config({ path: '.env' })
+loadEnv()
 
 const DEVTO_API_KEY = process.env.DEVTO_API_KEY
 const ORIGINAL_SITE_URL = process.env.ORIGINAL_SITE_URL
