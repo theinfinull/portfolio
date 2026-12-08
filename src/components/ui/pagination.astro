@@ -1,0 +1,95 @@
+---
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  currentPage: number
+  totalPages: number
+  baseUrl: string
+}
+
+const { currentPage, totalPages, baseUrl } = Astro.props
+
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
+const getPageUrl = (page: number) =>
+  page === 1 ? baseUrl : `${baseUrl}${page}`
+---
+
+<nav
+  role="navigation"
+  aria-label="pagination"
+  data-slot="pagination"
+  class="mx-auto flex w-full justify-center"
+>
+  <ul
+    data-slot="pagination-content"
+    class="flex flex-row flex-wrap items-center gap-1"
+  >
+    <li data-slot="pagination-item">
+      <a
+        aria-label="Go to previous page"
+        data-slot="pagination-link"
+        data-disabled={currentPage === 1}
+        href={currentPage > 1 ? getPageUrl(currentPage - 1) : undefined}
+        class={cn(
+          buttonVariants({ variant: 'ghost', size: 'default' }),
+          'gap-1 px-2.5 sm:pl-2.5',
+          currentPage === 1 && 'pointer-events-none opacity-50',
+        )}
+      >
+        <Icon name="lucide:chevron-left" />
+        <span class="hidden sm:block">Previous</span>
+      </a>
+    </li>
+
+    {pages.map((page) => (
+      <li data-slot="pagination-item">
+        <a
+          aria-current={page === currentPage ? 'page' : undefined}
+          data-slot="pagination-link"
+          data-active={page === currentPage}
+          href={getPageUrl(page)}
+          class={buttonVariants({
+            variant: page === currentPage ? 'outline' : 'ghost',
+            size: 'icon',
+          })}
+        >
+          {page}
+        </a>
+      </li>
+    ))}
+
+    {totalPages > 5 && (
+      <li data-slot="pagination-item">
+        <span
+          aria-hidden="true"
+          data-slot="pagination-ellipsis"
+          class="flex size-9 items-center justify-center"
+        >
+          <Icon name="lucide:ellipsis" class="size-4" />
+          <span class="sr-only">More pages</span>
+        </span>
+      </li>
+    )}
+
+    <li data-slot="pagination-item">
+      <a
+        aria-label="Go to next page"
+        data-slot="pagination-link"
+        data-disabled={currentPage === totalPages}
+        href={
+          currentPage < totalPages ? getPageUrl(currentPage + 1) : undefined
+        }
+        class={cn(
+          buttonVariants({ variant: 'ghost', size: 'default' }),
+          'gap-1 px-2.5 sm:pr-2.5',
+          currentPage === totalPages && 'pointer-events-none opacity-50',
+        )}
+      >
+        <span class="hidden sm:block">Next</span>
+        <Icon name="lucide:chevron-right" />
+      </a>
+    </li>
+  </ul>
+</nav>
