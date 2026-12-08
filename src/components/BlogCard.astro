@@ -1,7 +1,7 @@
 ---
 import BannerImage from '@/components/BannerImage.astro'
 import { Badge } from '@/components/ui/badge'
-import { ICON_MAP, SITE, getIconColor, getIconName } from '@/consts'
+import { ICON_MAP, getIconColor, getIconName } from '@/consts'
 import {
   getCombinedReadingTime,
   getSubpostCount,
@@ -10,6 +10,7 @@ import {
 import { formatDate } from '@/lib/utils'
 import { Icon } from 'astro-icon/components'
 import type { CollectionEntry } from 'astro:content'
+import defaultPostBanner from '/public/static/common/default-post-banner-1200x630.jpg'
 import Link from './Link.astro'
 
 interface Props {
@@ -34,10 +35,9 @@ const subpostCount = !isSubpost(entry.id) ? await getSubpostCount(entry.id) : 0
     >
       <BannerImage
         src={entry.data.image}
-        defaultSrc={SITE.defaultPostBanner}
+        defaultSrc={defaultPostBanner}
         alt={entry.data.title}
         width={1200}
-        height={630}
         class="h-full w-full object-cover"
       />
     </div>

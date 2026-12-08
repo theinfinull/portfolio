@@ -10,7 +10,7 @@ import TOCHeader from '@/components/TOCHeader.astro'
 import TOCSidebar from '@/components/TOCSidebar.astro'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ICON_MAP, SITE, getIconColor, getIconName } from '@/consts'
+import { ICON_MAP, getIconColor, getIconName } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import {
   getAdjacentPosts,
@@ -27,6 +27,7 @@ import {
 import { formatDate } from '@/lib/utils'
 import { Icon } from 'astro-icon/components'
 import { render } from 'astro:content'
+import defaultPostBanner from '/public/static/common/default-post-banner-1200x630.jpg'
 
 export async function getStaticPaths() {
   const posts = await getAllPostsAndSubposts()
@@ -107,13 +108,12 @@ const tocSections = await getTOCSections(currentPostId)
       />
     </div>
 
-    <!-- same 1200 x 630 banner but upscaled -->
+    <!-- banner keeps the source aspect ratio (project banners are 4:3, blog covers are ~1.9:1) -->
     <BannerImage
       src={post.data.image}
-      defaultSrc={SITE.defaultPostBanner}
+      defaultSrc={defaultPostBanner}
       alt={post.data.title}
       width={2400}
-      height={1260}
       class="col-span-full mx-auto w-full max-w-5xl object-cover"
     />
 

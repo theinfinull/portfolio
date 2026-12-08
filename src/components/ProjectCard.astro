@@ -1,9 +1,10 @@
 ---
 import AnimatedButton from '@/components/AnimatedButton.astro'
 import BannerImage from '@/components/BannerImage.astro'
-import { ICON_MAP, SITE, getIconColor, getIconName } from '@/consts'
+import { ICON_MAP, getIconColor, getIconName } from '@/consts'
 import { Icon } from 'astro-icon/components'
 import type { CollectionEntry } from 'astro:content'
+import defaultProjectBanner from '/public/static/common/default-project-banner-1200x630.jpg'
 
 interface Props {
   entry: CollectionEntry<'projects'>
@@ -21,10 +22,9 @@ const { entry } = Astro.props
   >
     <BannerImage
       src={entry.data.image}
-      defaultSrc={SITE.defaultProjectBanner}
+      defaultSrc={defaultProjectBanner}
       alt={entry.data.name}
       width={1200}
-      height={630}
       class="h-full w-full object-cover"
     />
   </div>
