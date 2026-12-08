@@ -2,7 +2,7 @@
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import PageHead from '@/components/PageHead.astro'
 import ProjectCard from '@/components/ProjectCard.astro'
-import PaginationComponent from '@/components/ui/pagination'
+import PaginationComponent from '@/components/ui/pagination.astro'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { getAllProjects, groupProjectsByYear } from '@/lib/data-utils'
@@ -57,6 +57,5 @@ const years = Object.keys(projectsByYear).sort((a, b) => {
     currentPage={page.currentPage}
     totalPages={page.lastPage}
     baseUrl="/projects/"
-    client:load
   />
 </Layout>

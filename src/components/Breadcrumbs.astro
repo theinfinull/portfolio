@@ -1,12 +1,4 @@
 ---
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
 import { Icon } from 'astro-icon/components'
 
 export interface BreadcrumbItem {
@@ -22,40 +14,61 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem>
-      <BreadcrumbLink href="/">
+<nav aria-label="breadcrumb" data-slot="breadcrumb">
+  <ol
+    data-slot="breadcrumb-list"
+    class="text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm break-words sm:gap-2.5"
+  >
+    <li data-slot="breadcrumb-item" class="inline-flex items-center gap-1.5">
+      <a
+        data-slot="breadcrumb-link"
+        class="hover:text-foreground transition-colors"
+        href="/"
+      >
         <Icon name="lucide:home" class="size-4 shrink-0" />
-      </BreadcrumbLink>
-    </BreadcrumbItem>
-    {
-      items.map((item, index) => (
-        <>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            {index === items.length - 1 ? (
-              <BreadcrumbPage>
-                <span class="flex items-center gap-x-2">
-                  {item.icon && (
-                    <Icon name={item.icon} class="size-4 shrink-0" />
-                  )}
-                  <span>{item.label}</span>
-                </span>
-              </BreadcrumbPage>
-            ) : (
-              <BreadcrumbLink href={item.href}>
-                <span class="flex items-center gap-x-2">
-                  {item.icon && (
-                    <Icon name={item.icon} class="size-4 shrink-0" />
-                  )}
-                  <span>{item.label}</span>
-                </span>
-              </BreadcrumbLink>
-            )}
-          </BreadcrumbItem>
-        </>
-      ))
-    }
-  </BreadcrumbList>
-</Breadcrumb>
+      </a>
+    </li>
+    {items.map((item, index) => (
+      <>
+        <li
+          data-slot="breadcrumb-separator"
+          role="presentation"
+          aria-hidden="true"
+          class="[&>svg]:size-3.5"
+        >
+          <Icon name="lucide:chevron-right" />
+        </li>
+        <li
+          data-slot="breadcrumb-item"
+          class="inline-flex items-center gap-1.5"
+        >
+          {index === items.length - 1 ? (
+            <span
+              data-slot="breadcrumb-page"
+              role="link"
+              aria-disabled="true"
+              aria-current="page"
+              class="text-foreground font-normal"
+            >
+              <span class="flex items-center gap-x-2">
+                {item.icon && <Icon name={item.icon} class="size-4 shrink-0" />}
+                <span>{item.label}</span>
+              </span>
+            </span>
+          ) : (
+            <a
+              data-slot="breadcrumb-link"
+              class="hover:text-foreground transition-colors"
+              href={item.href}
+            >
+              <span class="flex items-center gap-x-2">
+                {item.icon && <Icon name={item.icon} class="size-4 shrink-0" />}
+                <span>{item.label}</span>
+              </span>
+            </a>
+          )}
+        </li>
+      </>
+    ))}
+  </ol>
+</nav>
