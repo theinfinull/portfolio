@@ -19,12 +19,12 @@
  *   - skips drafts and files with missing required fields
  */
 
-import dotenv from 'dotenv'
 import fs from 'fs-extra'
 import path from 'path'
 import matter from 'gray-matter'
 import { fileURLToPath } from 'url'
 import createLogger from './logger.mjs'
+import { loadEnv } from './utils/load-env.mjs'
 import {
   validateEnvironment,
   getEnvConfig,
@@ -39,7 +39,7 @@ import {
   buildMdxContent,
 } from './utils/import-obsidian-utils.mjs'
 
-dotenv.config({ path: '.env' })
+loadEnv()
 
 const filename = path.basename(fileURLToPath(import.meta.url))
 const log = createLogger(filename)
